@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site for ESP</title>
+<style>
+  :root{
+    --bg: #0A0A0C;
+    --panel: #121214;
+    --panel-2: #1A1A1D;
+    --line: #28282C;
+    --ink: #F2F2F0;
+    --ink-dim: #8F8F97;
+    --green: #34D399;
+    --blue: #6EA8FE;
+    --orange: #F0955C;
+    --violet: #C79CF0;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header{
+    border-bottom:1px solid var(--line);
+    background:rgba(10,10,12,0.85);
+    backdrop-filter:blur(8px);
+    position:sticky; top:0; z-index:50;
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-weight:600; font-size:17px; letter-spacing:0.01em;
+  }
+  .brand .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 10px var(--green);
+  }
+  .navlinks{display:flex; gap:32px; font-size:14.5px; color:var(--ink-dim);}
+  .navlinks a:hover{color:var(--ink);}
+  .navcta{
+    border:1px solid var(--line);
+    padding:8px 16px; border-radius:6px;
+    font-size:14px; color:var(--ink);
+  }
+  .navcta:hover{border-color:#3a3a40;}
+  @media (max-width:760px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{padding:88px 0 64px;}
+  .kicker{
+    color:var(--ink-dim); font-size:14px; font-family:var(--mono);
+    margin-bottom:18px; display:flex; align-items:center; gap:8px;
+  }
+  .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--green);}
+  h1{
+    font-size:clamp(34px, 5.4vw, 58px);
+    font-weight:600;
+    line-height:1.07;
+    letter-spacing:-0.015em;
+    max-width:760px;
+    color:var(--ink);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--ink-dim);
+    max-width:520px;
+    line-height:1.65;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    padding:12px 22px; border-radius:6px; font-size:15px; font-weight:500;
+    display:inline-block;
+  }
+  .btn-primary{background:var(--ink); color:#0A0A0C;}
+  .btn-primary:hover{background:#d7d7d2;}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:#3a3a40;}
+
+  .badges{display:flex; gap:12px; margin-top:36px; flex-wrap:wrap;}
+  .badge{
+    display:flex; align-items:center; gap:9px;
+    background:var(--panel); border:1px solid var(--line);
+    padding:9px 15px; border-radius:8px; font-size:13.5px; color:var(--ink);
+  }
+  .badge .ic{width:15px; height:15px; border-radius:4px; display:inline-block;}
+  .badge .ic.b{background:var(--blue);}
+  .badge .ic.g{background:var(--green);}
+  .badge .ic.o{background:var(--orange);}
+
+  /* CONSOLE MOCKUP */
+  .console{
+    margin-top:44px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .console-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 16px;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:12.5px; color:var(--ink-dim);
+  }
+  .console-bar .dots{display:flex; gap:7px;}
+  .console-bar .dots span{width:9px; height:9px; border-radius:50%; background:var(--panel-2);}
+  .console-body{
+    display:grid;
+    grid-template-columns:180px 1fr;
+  }
+  @media (max-width:700px){ .console-body{grid-template-columns:1fr;} .console-side{display:none;} }
+  .console-side{
+    border-right:1px solid var(--line);
+    padding:16px 0;
+    font-family:var(--mono); font-size:13px; color:var(--ink-dim);
+  }
+  .console-side .grp{padding:4px 16px 12px; text-transform:none; color:#55555c; font-size:11.5px;}
+  .console-side .item{padding:6px 16px; display:flex; align-items:center; gap:8px;}
+  .console-side .item.active{color:var(--ink); background:var(--panel-2); border-left:2px solid var(--green);}
+  .console-side .item .bullet{width:5px; height:5px; border-radius:50%; background:var(--blue);}
+  .console-main{padding:20px 22px; font-family:var(--mono); font-size:13.5px;}
+  .log-line{padding:2px 0; color:var(--ink-dim);}
+  .log-line .tag{color:var(--violet);}
+  .log-line .ok{color:var(--green);}
+  .log-line .val{color:var(--ink);}
+  .log-line .warn{color:var(--orange);}
+  .caret{display:inline-block; width:7px; height:14px; background:var(--green); vertical-align:middle; animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{ 50%{opacity:0;} }
+  .mock-note{
+    text-align:center; font-size:12.5px; color:#55555c; margin-top:14px;
+  }
+
+  /* STRIP */
+  .strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:26px 0;
+  }
+  .strip .wrap{
+    display:flex; gap:46px; flex-wrap:wrap; justify-content:space-between;
+  }
+  .stat{font-family:var(--mono);}
+  .stat .num{font-size:24px; color:var(--ink);}
+  .stat .lbl{font-size:13px; color:var(--ink-dim); margin-top:4px;}
+
+  /* SECTION HEAD */
+  section{padding:88px 0;}
+  .sec-head{max-width:560px; margin-bottom:52px;}
+  .sec-head h2{
+    font-size:clamp(26px, 3.4vw, 36px);
+    font-weight:600; letter-spacing:-0.01em; line-height:1.2;
+  }
+  .sec-head p{margin-top:14px; color:var(--ink-dim); font-size:16px;}
+
+  /* FEATURES */
+  .features{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px; overflow:hidden;
+  }
+  @media (max-width:800px){ .features{grid-template-columns:1fr;} }
+  .feature{background:var(--panel); padding:30px 26px;}
+  .feature .num{font-family:var(--mono); font-size:12px; color:var(--ink); background:var(--panel-2); display:inline-block; padding:3px 9px; border-radius:5px;}
+  .feature h3{margin-top:14px; font-size:17.5px; font-weight:600;}
+  .feature p{margin-top:10px; font-size:14.5px; color:var(--ink-dim); line-height:1.6;}
+
+  /* GALLERY */
+  .gallery{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+  }
+  @media (max-width:800px){ .gallery{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr;} }
+  .shot{
+    aspect-ratio:4/3;
+    background:var(--panel);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px; color:#55555c; font-size:13px; text-align:center; padding:16px;
+  }
+  .shot .ic{
+    width:34px; height:34px; border-radius:8px; background:var(--panel-2);
+    display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--ink-dim);
+  }
+  .shot.wide{grid-column:span 2;}
+  @media (max-width:520px){ .shot.wide{grid-column:span 1;} }
+
+  /* BUILD LOG (schematic-style) */
+  .build{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  @media (max-width:860px){ .build{grid-template-columns:1fr;} }
+  .build-copy h2{font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-0.01em;}
+  .build-copy p{margin-top:16px; color:var(--ink-dim); font-size:15.5px; line-height:1.7;}
+  .steps{margin-top:26px; border-left:1px solid var(--line);}
+  .step{padding:14px 0 14px 22px; position:relative;}
+  .step::before{
+    content:''; position:absolute; left:-4.5px; top:20px;
+    width:8px; height:8px; border-radius:50%; background:var(--blue);
+  }
+  .step .t{font-weight:600; font-size:15px;}
+  .step .d{color:var(--ink-dim); font-size:14px; margin-top:3px;}
+
+  .schematic{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:24px; font-family:var(--mono); font-size:12.5px; color:var(--ink-dim);
+  }
+  .schematic .row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--line);}
+  .schematic .row:last-child{border-bottom:none;}
+  .schematic .row .k{color:var(--ink-dim);}
+  .schematic .row .v{color:var(--ink);}
+
+  /* SPECS */
+  .specs{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:8px 0;
+  }
+  .spec-row{
+    display:grid; grid-template-columns:200px 1fr;
+    padding:16px 26px; border-bottom:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row .k{color:var(--ink-dim); font-family:var(--mono); font-size:13px;}
+  .spec-row .v{color:var(--ink);}
+  @media (max-width:600px){ .spec-row{grid-template-columns:1fr; gap:4px;} }
+
+  /* CTA */
+  .cta{
+    text-align:center; padding:100px 0;
+    border-top:1px solid var(--line);
+  }
+  .cta h2{font-size:clamp(28px,4vw,42px); font-weight:600; letter-spacing:-0.01em; max-width:620px; margin:0 auto;}
+  .cta p{margin-top:16px; color:var(--ink-dim); font-size:16px;}
+  .cta .hero-cta{justify-content:center;}
+
+  footer{border-top:1px solid var(--line); padding:36px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .foot-links{display:flex; gap:22px; font-size:13.5px; color:var(--ink-dim);}
+  footer .foot-links a:hover{color:var(--ink);}
+  footer .copy{font-size:13px; color:#55555c;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span>unit01</div>
+    <div class="navlinks">
+      <a href="#build">Hardware</a>
+      <a href="#firmware">Firmware</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#specs">Specs</a>
+      <a href="#get">Source</a>
+    </div>
+    <a class="navcta" href="#get">Get the files</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker"><span class="dot"></span>Firmware repo public</div>
+      <h1>One board. Whatever firmware you flash.</h1>
+      <p class="lede">unit01 is a hand-wired ESP8266 board small enough for a pocket. The hardware doesn't decide what it is — the firmware does. Flash one image and it's a handheld game. Flash another and it's a Wi-Fi companion sitting on your desk.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#get">Get the files</a>
+        <a class="btn btn-ghost" href="#build">See the build</a>
+      </div>
+      <div class="badges">
+        <div class="badge"><span class="ic b"></span>Firmware slots</div>
+        <div class="badge"><span class="ic g"></span>Reflash over USB-C</div>
+        <div class="badge"><span class="ic o"></span>Coin-cell power</div>
+      </div>
+
+      <div class="console">
+        <div class="console-bar">
+          <span>unit01 — bootloader</span>
+          <span class="dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="console-body">
+          <div class="console-side">
+            <div class="grp">Firmware slots</div>
+            <div class="item"><span class="bullet"></span>game.bin</div>
+            <div class="item active"><span class="bullet"></span>companion.bin</div>
+            <div class="item"><span class="bullet"></span>custom.bin</div>
+            <div class="grp">Board</div>
+            <div class="item"><span class="bullet"></span>ESP8266 (ESP-12F)</div>
+          </div>
+          <div class="console-main">
+            <div class="log-line"><span class="tag">[boot]</span> unit01 bootloader <span class="val">v0.4.1</span></div>
+            <div class="log-line"><span class="tag">[flash]</span> loading <span class="val">companion.bin</span> from slot 2</div>
+            <div class="log-line"><span class="ok">[flash]</span> checksum ok — 412KB</div>
+            <div class="log-line"><span class="tag">[wifi]</span> connected to <span class="val">home-net</span>, 4dBm loss</div>
+            <div class="log-line"><span class="tag">[disp]</span> OLED init <span class="ok">ok</span> — 128×64 @ 400kHz</div>
+            <div class="log-line"><span class="tag">[batt]</span> 3.81V — <span class="val">76%</span></div>
+            <div class="log-line"><span class="tag">[boot]</span> handing off to companion.bin <span class="caret"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="mock-note">Mockup of the boot sequence — same board, different firmware slot each time.</p>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="stat"><div class="num">38mm</div><div class="lbl">across, fits a coin cell</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">board, multiple firmwares</div></div>
+      <div class="stat"><div class="num">&lt;10s</div><div class="lbl">to reflash over USB-C</div></div>
+      <div class="stat"><div class="num">v0.4</div><div class="lbl">bootloader revision</div></div>
+    </div>
+  </div>
+
+  <section id="firmware">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The hardware stays put. The firmware decides what it does.</h2>
+        <p>Same screen, same buttons, same battery. What unit01 <em>is</em> comes down to which .bin you flashed onto it last.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="num">game.bin</div>
+          <h3>Handheld mode</h3>
+          <p>A small menu-driven game loop with the OLED and three buttons — no Wi-Fi needed, runs entirely offline.</p>
+        </div>
+        <div class="feature">
+          <div class="num">companion.bin</div>
+          <h3>Desk companion mode</h3>
+          <p>Joins your Wi-Fi and shows a live readout — notifications, sensor values, whatever the firmware is set to watch.</p>
+        </div>
+        <div class="feature">
+          <div class="num">custom.bin</div>
+          <h3>Write your own</h3>
+          <p>It's the standard Arduino core for ESP8266 underneath. The bootloader just needs a valid .bin in a slot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Gallery</h2>
+        <p>Real photos and schematics go here — drop your files in and swap out these placeholders.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot wide"><span class="ic">▣</span>Assembled board — front</div>
+        <div class="shot"><span class="ic">▣</span>Battery + charge circuit</div>
+        <div class="shot"><span class="ic">▣</span>OLED wired up</div>
+        <div class="shot"><span class="ic">▣</span>Printed shell, open</div>
+        <div class="shot wide"><span class="ic">▣</span>Schematic / wiring diagram</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap build">
+      <div class="build-copy">
+        <h2>How it's actually put together</h2>
+        <p>Everything sits on a single hand-soldered perfboard the size of a matchbox, folded into a 3D-printed shell.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="t">ESP-12F on a breakout</div>
+            <div class="d">Handles Wi-Fi and runs the whole show — no separate microcontroller.</div>
+          </div>
+          <div class="step">
+            <div class="t">TP4056 charge circuit</div>
+            <div class="d">Charges the LiPo over USB-C and cuts off cleanly when full.</div>
+          </div>
+          <div class="step">
+            <div class="t">SSD1306 OLED</div>
+            <div class="d">128×64, driven over I²C, only refreshed when the display actually changes.</div>
+          </div>
+          <div class="step">
+            <div class="t">Printed two-piece shell</div>
+            <div class="d">Snap-fit, no screws — press-fit buttons poke through the top half.</div>
+          </div>
+        </div>
+      </div>
+      <div class="schematic">
+        <div class="row"><span class="k">MCU</span><span class="v">ESP-12F (ESP8266EX)</span></div>
+        <div class="row"><span class="k">Display</span><span class="v">SSD1306, 128×64, I²C</span></div>
+        <div class="row"><span class="k">Charge IC</span><span class="v">TP4056, 1A</span></div>
+        <div class="row"><span class="k">Battery</span><span class="v">LiPo 400mAh, 1S</span></div>
+        <div class="row"><span class="k">Input</span><span class="v">3× tactile, active-low</span></div>
+        <div class="row"><span class="k">Case</span><span class="v">PETG, 2-piece, snap-fit</span></div>
+        <div class="row"><span class="k">Flash</span><span class="v">USB-C, auto-reset</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Specs</h2>
+        <p>Everything measured off the current revision, not the datasheet.</p>
+      </div>
+      <div class="specs">
+        <div class="spec-row"><div class="k">DIMENSIONS</div><div class="v">38 × 61 × 11mm, 24g with battery</div></div>
+        <div class="spec-row"><div class="k">MCU</div><div class="v">ESP8266EX @ 80MHz, 4MB flash</div></div>
+        <div class="spec-row"><div class="k">DISPLAY</div><div class="v">0.96" OLED, 128×64, monochrome</div></div>
+        <div class="spec-row"><div class="k">BATTERY</div><div class="v">400mAh LiPo — roughly 9 days standby, 5hrs with Wi-Fi active</div></div>
+        <div class="spec-row"><div class="k">CHARGING</div><div class="v">USB-C, 5V, ~1hr to full</div></div>
+        <div class="spec-row"><div class="k">FIRMWARE</div><div class="v">Arduino core for ESP8266, OTA-capable</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="get">
+    <div class="wrap">
+      <h2>Firmware, schematics, and the print files</h2>
+      <p>Everything needed to build your own is in the repository — board files, STLs, and the firmware source.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#">View on GitHub</a>
+        <a class="btn btn-ghost" href="#">Read the build notes</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>unit01</div>
+    <div class="foot-links">
+      <a href="#build">Hardware</a>
+      <a href="#firmware">Firmware</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#specs">Specs</a>
+      <a href="#get">Source</a>
+    </div>
+    <div class="copy">A personal ESP8266 hardware project.</div>
+  </div>
+</footer>
+
+</body>
+</html>

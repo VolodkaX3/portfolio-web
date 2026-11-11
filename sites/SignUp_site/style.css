@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+*{
+    margin: 0;
+    font-family: Inter;
+    user-select: none;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.wrapper-main{
+    width: 400px;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.logo{
+    width: 200px;
+    margin-bottom: 40px;
+}
+.wrapper-bottom{
+    width: 400px;
+    height: 70px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.wrapper-bottom p{
+    font-weight: 500;
+}
+.wrapper-bottom a{
+    text-decoration: none;
+    color: #207fec;
+    font-weight: 700;
+}
+.wrapper-main, .wrapper-bottom{
+    border: 2px solid #d4d3d3;
+    border-radius: 3px;
+}
+input{
+    width: 300px;
+    height: 40px;
+    border: 1px solid #b4b4b4;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-top: 10px;
+    background: #f7f7f7;
+}
+button{
+    width: 300px;
+    height: 35px;
+    margin-top: 15px;
+    border: none;
+    background: #73b1f8;
+    border-radius: 10px;
+    text-justify: center;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+h2{
+    margin-top: 17px;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 17px;
+    color: #747474;
+}
+.login-facebook{
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #3b579d;
+    margin-top: 20px;
+}
+.login-facebook::before{
+    content: "";
+    background-image: url(img/facebook-logo.png);
+    background-size: cover;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+}
+.forgot-password{
+    color: #3b579d;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    margin-top: 30px;
+}
